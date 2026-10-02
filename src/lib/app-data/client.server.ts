@@ -278,7 +278,9 @@ function tokenIdentityKey(token: string): string {
             .digest("base64url");
         }
       }
-    } catch {}
+    } catch {
+      // Invalid token claims fall back to a hash of the full token below.
+    }
   }
   return createHash("sha256").update(token).digest("base64url");
 }
@@ -425,3 +427,4 @@ export type {
   ConnectorTypeName,
 } from "./types.ts";
 export { isLoginRequired, redirectToLoginIfRequired } from "./login.ts";
+

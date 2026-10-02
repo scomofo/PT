@@ -38,28 +38,33 @@ export const CATEGORY_META: Record<
   { label: string; short: string; token: string }
 > = {
   alkali: { label: "Alkali metal", short: "Alkali", token: "cat-alkali" },
-  alkaline: { label: "Alkaline earth", short: "Alkaline", token: "cat-alkaline" },
+  alkaline: { label: "Alkaline earth metal", short: "Alkaline", token: "cat-alkaline" },
   transition: { label: "Transition metal", short: "Transition", token: "cat-transition" },
-  post: { label: "Post-transition", short: "Post-trans.", token: "cat-post" },
+  post: { label: "Post-transition metal", short: "Post-trans.", token: "cat-post" },
   metalloid: { label: "Metalloid", short: "Metalloid", token: "cat-metalloid" },
   nonmetal: { label: "Nonmetal", short: "Nonmetal", token: "cat-nonmetal" },
   halogen: { label: "Halogen", short: "Halogen", token: "cat-halogen" },
   noble: { label: "Noble gas", short: "Noble", token: "cat-noble" },
   lanthanide: { label: "Lanthanide", short: "Lanthanide", token: "cat-lanthanide" },
   actinide: { label: "Actinide", short: "Actinide", token: "cat-actinide" },
-  unknown: { label: "Unknown", short: "Unknown", token: "cat-unknown" },
+  unknown: { label: "Unclassified chemistry", short: "Unknown", token: "cat-unknown" },
 };
 
+/** Rounded reference values: CIAAW abridged weights (2024), IUPAC isotope
+ * mass numbers (2022). See docs/CHEMISTRY_REVIEW.md for provenance and limits.
+ * Blocks/categories are table conventions; configurations for Z >= 104 are
+ * predictions and should not be presented as measured facts.
+ */
 export const ELEMENTS: ElementData[] = [
-  { z: 1, symbol: "H", name: "Hydrogen", mass: "1.008", category: "nonmetal", group: 1, period: 1, block: "s", config: "1s¹", phase: "gas", year: 1766, shells: [1], blurb: "The lightest element and the most abundant in the universe — the fuel of stars." },
+  { z: 1, symbol: "H", name: "Hydrogen", mass: "1.0080", category: "nonmetal", group: 1, period: 1, block: "s", config: "1s¹", phase: "gas", year: 1766, shells: [1], blurb: "The lightest element and the most abundant in the universe — the fuel of stars." },
   { z: 2, symbol: "He", name: "Helium", mass: "4.0026", category: "noble", group: 18, period: 1, block: "s", config: "1s²", phase: "gas", year: 1868, shells: [2], blurb: "An inert noble gas, discovered in the Sun’s spectrum before it was found on Earth." },
   { z: 3, symbol: "Li", name: "Lithium", mass: "6.94", category: "alkali", group: 1, period: 2, block: "s", config: "[He] 2s¹", phase: "solid", year: 1817, shells: [2, 1], blurb: "The lightest metal. Soft enough to cut, and the heart of modern rechargeable batteries." },
   { z: 4, symbol: "Be", name: "Beryllium", mass: "9.0122", category: "alkaline", group: 2, period: 2, block: "s", config: "[He] 2s²", phase: "solid", year: 1798, shells: [2, 2], blurb: "A stiff, toxic light metal used in aerospace alloys and X-ray windows." },
   { z: 5, symbol: "B", name: "Boron", mass: "10.81", category: "metalloid", group: 13, period: 2, block: "p", config: "[He] 2s² 2p¹", phase: "solid", year: 1808, shells: [2, 3], blurb: "A hard metalloid that forms borosilicate glass and the ultra-hard crystal boron nitride." },
-  { z: 6, symbol: "C", name: "Carbon", mass: "12.011", category: "nonmetal", group: 14, period: 2, block: "p", config: "[He] 2s² 2p²", phase: "solid", year: "ancient", shells: [2, 4], blurb: "The backbone of life. Diamond, graphite, graphene — one atom, many worlds." },
+  { z: 6, symbol: "C", name: "Carbon", mass: "12.011", category: "nonmetal", group: 14, period: 2, block: "p", config: "[He] 2s² 2p²", phase: "solid", year: "ancient", shells: [2, 4], blurb: "The backbone of life. Diamond, graphite, graphene — one element, many structures." },
   { z: 7, symbol: "N", name: "Nitrogen", mass: "14.007", category: "nonmetal", group: 15, period: 2, block: "p", config: "[He] 2s² 2p³", phase: "gas", year: 1772, shells: [2, 5], blurb: "Four-fifths of the air we breathe. Fixed into soil, it feeds every harvest." },
-  { z: 8, symbol: "O", name: "Oxygen", mass: "15.999", category: "nonmetal", group: 16, period: 2, block: "p", config: "[He] 2s² 2p⁴", phase: "gas", year: 1774, shells: [2, 6], blurb: "The breath of animals and the rust of iron. Second-most abundant element in the Earth’s crust." },
-  { z: 9, symbol: "F", name: "Fluorine", mass: "18.998", category: "halogen", group: 17, period: 2, block: "p", config: "[He] 2s² 2p⁵", phase: "gas", year: 1886, shells: [2, 7], blurb: "The most reactive element. Pale yellow, fiercely electronegative, and essential in Teflon and toothpaste." },
+  { z: 8, symbol: "O", name: "Oxygen", mass: "15.999", category: "nonmetal", group: 16, period: 2, block: "p", config: "[He] 2s² 2p⁴", phase: "gas", year: 1774, shells: [2, 6], blurb: "The breath of animals and the rust of iron. The most abundant element in Earth’s crust by mass." },
+  { z: 9, symbol: "F", name: "Fluorine", mass: "18.998", category: "halogen", group: 17, period: 2, block: "p", config: "[He] 2s² 2p⁵", phase: "gas", year: 1886, shells: [2, 7], blurb: "An extremely reactive nonmetal. It forms a pale yellow gas and is strongly electronegative. Fluorine-containing compounds appear in non-stick coatings and fluoride toothpaste." },
   { z: 10, symbol: "Ne", name: "Neon", mass: "20.180", category: "noble", group: 18, period: 2, block: "p", config: "[He] 2s² 2p⁶", phase: "gas", year: 1898, shells: [2, 8], blurb: "An inert gas that glows crimson-orange in discharge tubes — the original neon light." },
   { z: 11, symbol: "Na", name: "Sodium", mass: "22.990", category: "alkali", group: 1, period: 3, block: "s", config: "[Ne] 3s¹", phase: "solid", year: 1807, shells: [2, 8, 1], blurb: "A soft, silvery alkali metal. Combined with chlorine it is table salt; alone it burns on water." },
   { z: 12, symbol: "Mg", name: "Magnesium", mass: "24.305", category: "alkaline", group: 2, period: 3, block: "s", config: "[Ne] 3s²", phase: "solid", year: 1755, shells: [2, 8, 2], blurb: "A light structural metal that burns with a blinding white flame. Central to chlorophyll." },
@@ -68,7 +73,7 @@ export const ELEMENTS: ElementData[] = [
   { z: 15, symbol: "P", name: "Phosphorus", mass: "30.974", category: "nonmetal", group: 15, period: 3, block: "p", config: "[Ne] 3s² 3p³", phase: "solid", year: 1669, shells: [2, 8, 5], blurb: "The spark of DNA, ATP, and matches. White phosphorus glows in the dark and ignites in air." },
   { z: 16, symbol: "S", name: "Sulfur", mass: "32.06", category: "nonmetal", group: 16, period: 3, block: "p", config: "[Ne] 3s² 3p⁴", phase: "solid", year: "ancient", shells: [2, 8, 6], blurb: "Yellow brimstone of volcanoes and gunpowder. Essential in proteins as disulfide bridges." },
   { z: 17, symbol: "Cl", name: "Chlorine", mass: "35.45", category: "halogen", group: 17, period: 3, block: "p", config: "[Ne] 3s² 3p⁵", phase: "gas", year: 1774, shells: [2, 8, 7], blurb: "A green-yellow gas that disinfects water and, with sodium, makes salt." },
-  { z: 18, symbol: "Ar", name: "Argon", mass: "39.948", category: "noble", group: 18, period: 3, block: "p", config: "[Ne] 3s² 3p⁶", phase: "gas", year: 1894, shells: [2, 8, 8], blurb: "Nearly 1% of air. Inert, it shields welds and fills incandescent bulbs." },
+  { z: 18, symbol: "Ar", name: "Argon", mass: "39.95", category: "noble", group: 18, period: 3, block: "p", config: "[Ne] 3s² 3p⁶", phase: "gas", year: 1894, shells: [2, 8, 8], blurb: "Nearly 1% of air. Inert, it shields welds and fills incandescent bulbs." },
   { z: 19, symbol: "K", name: "Potassium", mass: "39.098", category: "alkali", group: 1, period: 4, block: "s", config: "[Ar] 4s¹", phase: "solid", year: 1807, shells: [2, 8, 8, 1], blurb: "A reactive alkali metal that nerves and plants cannot live without. Isolated by Davy." },
   { z: 20, symbol: "Ca", name: "Calcium", mass: "40.078", category: "alkaline", group: 2, period: 4, block: "s", config: "[Ar] 4s²", phase: "solid", year: 1808, shells: [2, 8, 8, 2], blurb: "Bones, limestone, and marble. The fifth-most abundant element in the crust." },
   { z: 21, symbol: "Sc", name: "Scandium", mass: "44.956", category: "transition", group: 3, period: 4, block: "d", config: "[Ar] 3d¹ 4s²", phase: "solid", year: 1879, shells: [2, 8, 9, 2], blurb: "A scarce transition metal used in high-strength aluminium alloys and stadium lights." },
@@ -81,7 +86,7 @@ export const ELEMENTS: ElementData[] = [
   { z: 28, symbol: "Ni", name: "Nickel", mass: "58.693", category: "transition", group: 10, period: 4, block: "d", config: "[Ar] 3d⁸ 4s²", phase: "solid", year: 1751, shells: [2, 8, 16, 2], blurb: "A corrosion-resistant metal that coins, stainless steel, and Earth’s inner core share." },
   { z: 29, symbol: "Cu", name: "Copper", mass: "63.546", category: "transition", group: 11, period: 4, block: "d", config: "[Ar] 3d¹⁰ 4s¹", phase: "solid", year: "ancient", shells: [2, 8, 18, 1], blurb: "The first metal of civilization and still the metal of wires — unmatched as a cheap conductor." },
   { z: 30, symbol: "Zn", name: "Zinc", mass: "65.38", category: "transition", group: 12, period: 4, block: "d", config: "[Ar] 3d¹⁰ 4s²", phase: "solid", year: 1746, shells: [2, 8, 18, 2], blurb: "Galvanizing steel, brass, and the catalytic heart of hundreds of enzymes." },
-  { z: 31, symbol: "Ga", name: "Gallium", mass: "69.723", category: "post", group: 13, period: 4, block: "p", config: "[Ar] 3d¹⁰ 4s² 4p¹", phase: "solid", year: 1875, shells: [2, 8, 18, 3], blurb: "Melts in the hand (29.8 °C). The other half of gallium arsenide semiconductors." },
+  { z: 31, symbol: "Ga", name: "Gallium", mass: "69.723", category: "post", group: 13, period: 4, block: "p", config: "[Ar] 3d¹⁰ 4s² 4p¹", phase: "solid", year: 1875, shells: [2, 8, 18, 3], blurb: "Melts at about 29.8 °C, just above room temperature. The other half of gallium arsenide semiconductors." },
   { z: 32, symbol: "Ge", name: "Germanium", mass: "72.630", category: "metalloid", group: 14, period: 4, block: "p", config: "[Ar] 3d¹⁰ 4s² 4p²", phase: "solid", year: 1886, shells: [2, 8, 18, 4], blurb: "Predicted by Mendeleev as eka-silicon. A semiconductor and infrared optic." },
   { z: 33, symbol: "As", name: "Arsenic", mass: "74.922", category: "metalloid", group: 15, period: 4, block: "p", config: "[Ar] 3d¹⁰ 4s² 4p³", phase: "solid", year: "ancient", shells: [2, 8, 18, 5], blurb: "A notorious poison that is also a dopant in semiconductors and a historical pigment." },
   { z: 34, symbol: "Se", name: "Selenium", mass: "78.971", category: "nonmetal", group: 16, period: 4, block: "p", config: "[Ar] 3d¹⁰ 4s² 4p⁴", phase: "solid", year: 1817, shells: [2, 8, 18, 6], blurb: "Photoconductive and essential in trace amounts. Used in glass decolorizing and CIGS solar cells." },
@@ -90,12 +95,12 @@ export const ELEMENTS: ElementData[] = [
   { z: 37, symbol: "Rb", name: "Rubidium", mass: "85.468", category: "alkali", group: 1, period: 5, block: "s", config: "[Kr] 5s¹", phase: "solid", year: 1861, shells: [2, 8, 18, 8, 1], blurb: "A soft, highly reactive alkali metal used in atomic clocks and photoelectric cells." },
   { z: 38, symbol: "Sr", name: "Strontium", mass: "87.62", category: "alkaline", group: 2, period: 5, block: "s", config: "[Kr] 5s²", phase: "solid", year: 1790, shells: [2, 8, 18, 8, 2], blurb: "Burns crimson in fireworks. Its radioisotope ⁹⁰Sr is a fission-product hazard." },
   { z: 39, symbol: "Y", name: "Yttrium", mass: "88.906", category: "transition", group: 3, period: 5, block: "d", config: "[Kr] 4d¹ 5s²", phase: "solid", year: 1794, shells: [2, 8, 18, 9, 2], blurb: "Named for Ytterby, Sweden. Phosphors, lasers, and the ‘Y’ in YBCO superconductors." },
-  { z: 40, symbol: "Zr", name: "Zirconium", mass: "91.224", category: "transition", group: 4, period: 5, block: "d", config: "[Kr] 4d² 5s²", phase: "solid", year: 1789, shells: [2, 8, 18, 10, 2], blurb: "Clads nuclear fuel: nearly transparent to neutrons, fiercely corrosion-resistant." },
+  { z: 40, symbol: "Zr", name: "Zirconium", mass: "91.222", category: "transition", group: 4, period: 5, block: "d", config: "[Kr] 4d² 5s²", phase: "solid", year: 1789, shells: [2, 8, 18, 10, 2], blurb: "Clads nuclear fuel: nearly transparent to neutrons, fiercely corrosion-resistant." },
   { z: 41, symbol: "Nb", name: "Niobium", mass: "92.906", category: "transition", group: 5, period: 5, block: "d", config: "[Kr] 4d⁴ 5s¹", phase: "solid", year: 1801, shells: [2, 8, 18, 12, 1], blurb: "A superconducting metal used in MRI magnets and high-grade steel." },
   { z: 42, symbol: "Mo", name: "Molybdenum", mass: "95.95", category: "transition", group: 6, period: 5, block: "d", config: "[Kr] 4d⁵ 5s¹", phase: "solid", year: 1781, shells: [2, 8, 18, 13, 1], blurb: "Raises the melting point of steel. A cofactor in nitrogenase, the enzyme that fixes nitrogen." },
-  { z: 43, symbol: "Tc", name: "Technetium", mass: "[98]", category: "transition", group: 7, period: 5, block: "d", config: "[Kr] 4d⁵ 5s²", phase: "solid", year: 1937, shells: [2, 8, 18, 13, 2], blurb: "The first element discovered by synthesis. No stable isotopes; ⁹⁹ᵐTc images the body." },
+  { z: 43, symbol: "Tc", name: "Technetium", mass: "[97]", category: "transition", group: 7, period: 5, block: "d", config: "[Kr] 4d⁵ 5s²", phase: "solid", year: 1937, shells: [2, 8, 18, 13, 2], blurb: "The first element discovered by synthesis. No stable isotopes; ⁹⁹ᵐTc images the body." },
   { z: 44, symbol: "Ru", name: "Ruthenium", mass: "101.07", category: "transition", group: 8, period: 5, block: "d", config: "[Kr] 4d⁷ 5s¹", phase: "solid", year: 1844, shells: [2, 8, 18, 15, 1], blurb: "A rare platinum-group metal that hardens electrical contacts and catalyzes many reactions." },
-  { z: 45, symbol: "Rh", name: "Rhodium", mass: "102.91", category: "transition", group: 9, period: 5, block: "d", config: "[Kr] 4d⁸ 5s¹", phase: "solid", year: 1803, shells: [2, 8, 18, 16, 1], blurb: "The most expensive precious metal most years — the catalytic converter’s three-way star." },
+  { z: 45, symbol: "Rh", name: "Rhodium", mass: "102.91", category: "transition", group: 9, period: 5, block: "d", config: "[Kr] 4d⁸ 5s¹", phase: "solid", year: 1803, shells: [2, 8, 18, 16, 1], blurb: "A precious metal used in catalytic converters to help reduce nitrogen oxides in exhaust." },
   { z: 46, symbol: "Pd", name: "Palladium", mass: "106.42", category: "transition", group: 10, period: 5, block: "d", config: "[Kr] 4d¹⁰", phase: "solid", year: 1803, shells: [2, 8, 18, 18], blurb: "Soaks up hydrogen like a sponge. Catalyzes countless coupling reactions in chemistry." },
   { z: 47, symbol: "Ag", name: "Silver", mass: "107.87", category: "transition", group: 11, period: 5, block: "d", config: "[Kr] 4d¹⁰ 5s¹", phase: "solid", year: "ancient", shells: [2, 8, 18, 18, 1], blurb: "The best electrical and thermal conductor among the elements. Coinage, photography, jewelry." },
   { z: 48, symbol: "Cd", name: "Cadmium", mass: "112.41", category: "transition", group: 12, period: 5, block: "d", config: "[Kr] 4d¹⁰ 5s²", phase: "solid", year: 1817, shells: [2, 8, 18, 18, 2], blurb: "A toxic metal once used in pigments and NiCd batteries, now tightly regulated." },
@@ -158,17 +163,17 @@ export const ELEMENTS: ElementData[] = [
   { z: 105, symbol: "Db", name: "Dubnium", mass: "[268]", category: "transition", group: 5, period: 7, block: "d", config: "[Rn] 5f¹⁴ 6d³ 7s²", phase: "solid", year: 1970, shells: [2, 8, 18, 32, 32, 11, 2], blurb: "Named for Dubna, Russia. A transactinide whose chemistry resembles tantalum." },
   { z: 106, symbol: "Sg", name: "Seaborgium", mass: "[269]", category: "transition", group: 6, period: 7, block: "d", config: "[Rn] 5f¹⁴ 6d⁴ 7s²", phase: "solid", year: 1974, shells: [2, 8, 18, 32, 32, 12, 2], blurb: "Named for Glenn Seaborg while he was still alive — a first for the table." },
   { z: 107, symbol: "Bh", name: "Bohrium", mass: "[270]", category: "transition", group: 7, period: 7, block: "d", config: "[Rn] 5f¹⁴ 6d⁵ 7s²", phase: "solid", year: 1981, shells: [2, 8, 18, 32, 32, 13, 2], blurb: "Named for Niels Bohr. A rhenium analogue produced in cold-fusion reactions at GSI." },
-  { z: 108, symbol: "Hs", name: "Hassium", mass: "[277]", category: "transition", group: 8, period: 7, block: "d", config: "[Rn] 5f¹⁴ 6d⁶ 7s²", phase: "solid", year: 1984, shells: [2, 8, 18, 32, 32, 14, 2], blurb: "Named for the German state of Hesse. Forms a volatile tetroxide, like osmium." },
-  { z: 109, symbol: "Mt", name: "Meitnerium", mass: "[278]", category: "unknown", group: 9, period: 7, block: "d", config: "[Rn] 5f¹⁴ 6d⁷ 7s²", phase: "unknown", year: 1982, shells: [2, 8, 18, 32, 32, 15, 2], blurb: "Named for Lise Meitner, co-discoverer of fission. Chemistry still largely uncharted." },
+  { z: 108, symbol: "Hs", name: "Hassium", mass: "[269]", category: "transition", group: 8, period: 7, block: "d", config: "[Rn] 5f¹⁴ 6d⁶ 7s²", phase: "solid", year: 1984, shells: [2, 8, 18, 32, 32, 14, 2], blurb: "Named for the German state of Hesse. Forms a volatile tetroxide, like osmium." },
+  { z: 109, symbol: "Mt", name: "Meitnerium", mass: "[277]", category: "unknown", group: 9, period: 7, block: "d", config: "[Rn] 5f¹⁴ 6d⁷ 7s²", phase: "unknown", year: 1982, shells: [2, 8, 18, 32, 32, 15, 2], blurb: "Named for Lise Meitner, co-discoverer of fission. Chemistry still largely uncharted." },
   { z: 110, symbol: "Ds", name: "Darmstadtium", mass: "[281]", category: "unknown", group: 10, period: 7, block: "d", config: "[Rn] 5f¹⁴ 6d⁸ 7s²", phase: "unknown", year: 1994, shells: [2, 8, 18, 32, 32, 16, 2], blurb: "Named for Darmstadt, home of GSI, where it was synthesized one nucleus at a time." },
   { z: 111, symbol: "Rg", name: "Roentgenium", mass: "[282]", category: "unknown", group: 11, period: 7, block: "d", config: "[Rn] 5f¹⁴ 6d⁹ 7s²", phase: "unknown", year: 1994, shells: [2, 8, 18, 32, 32, 17, 2], blurb: "Named for Wilhelm Röntgen. A gold analogue whose most stable isotope lasts a few minutes." },
   { z: 112, symbol: "Cn", name: "Copernicium", mass: "[285]", category: "transition", group: 12, period: 7, block: "d", config: "[Rn] 5f¹⁴ 6d¹⁰ 7s²", phase: "unknown", year: 1996, shells: [2, 8, 18, 32, 32, 18, 2], blurb: "Named for Copernicus. Predicted to be a volatile metal, perhaps even gaseous at room temperature." },
   { z: 113, symbol: "Nh", name: "Nihonium", mass: "[286]", category: "unknown", group: 13, period: 7, block: "p", config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹", phase: "unknown", year: 2004, shells: [2, 8, 18, 32, 32, 18, 3], blurb: "Named for Japan (Nihon). The first element discovered in Asia, at RIKEN." },
-  { z: 114, symbol: "Fl", name: "Flerovium", mass: "[289]", category: "unknown", group: 14, period: 7, block: "p", config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²", phase: "unknown", year: 1998, shells: [2, 8, 18, 32, 32, 18, 4], blurb: "Named for Flerov’s lab in Dubna. Near the ‘island of stability’; still lives less than a second." },
+  { z: 114, symbol: "Fl", name: "Flerovium", mass: "[290]", category: "unknown", group: 14, period: 7, block: "p", config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²", phase: "unknown", year: 1998, shells: [2, 8, 18, 32, 32, 18, 4], blurb: "Named for Flerov’s lab in Dubna. Near the ‘island of stability’; still lives less than a second." },
   { z: 115, symbol: "Mc", name: "Moscovium", mass: "[290]", category: "unknown", group: 15, period: 7, block: "p", config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³", phase: "unknown", year: 2003, shells: [2, 8, 18, 32, 32, 18, 5], blurb: "Named for the Moscow region. A superheavy produced in ⁴⁸Ca bombardments of americium." },
   { z: 116, symbol: "Lv", name: "Livermorium", mass: "[293]", category: "unknown", group: 16, period: 7, block: "p", config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴", phase: "unknown", year: 2000, shells: [2, 8, 18, 32, 32, 18, 6], blurb: "Named for Lawrence Livermore. A fleeting superheavy, half-life measured in milliseconds." },
   { z: 117, symbol: "Ts", name: "Tennessine", mass: "[294]", category: "unknown", group: 17, period: 7, block: "p", config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵", phase: "unknown", year: 2010, shells: [2, 8, 18, 32, 32, 18, 7], blurb: "Named for Tennessee. A halogen in group only; relativistic effects likely mute its chemistry." },
-  { z: 118, symbol: "Og", name: "Oganesson", mass: "[294]", category: "unknown", group: 18, period: 7, block: "p", config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶", phase: "unknown", year: 2006, shells: [2, 8, 18, 32, 32, 18, 8], blurb: "The heaviest confirmed element, named for Yuri Oganessian. A noble gas that may not be a gas." },
+  { z: 118, symbol: "Og", name: "Oganesson", mass: "[294]", category: "unknown", group: 18, period: 7, block: "p", config: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶", phase: "unknown", year: 2006, shells: [2, 8, 18, 32, 32, 18, 8], blurb: "The heaviest confirmed element, named for Yuri Oganessian. A group-18 element whose bulk properties remain unmeasured; theory predicts it may be solid." },
 ];
 
 export const ELEMENT_BY_Z: Record<number, ElementData> = Object.fromEntries(
@@ -177,6 +182,8 @@ export const ELEMENT_BY_Z: Record<number, ElementData> = Object.fromEntries(
 
 export function matchesQuery(el: ElementData, query: string): boolean {
   const q = query.trim().toLowerCase();
+  const aliases: Record<string, string> = { aluminum: "aluminium", cesium: "caesium", sulphur: "sulfur" };
+  if (aliases[q] === el.name.toLowerCase()) return true;
   if (!q) return true;
   if (el.symbol.toLowerCase() === q) return true;
   if (String(el.z) === q) return true;
@@ -196,3 +203,4 @@ export function gridPosition(el: ElementData): GridPos {
 
 export const TABLE_COLS = 18;
 export const TABLE_ROWS = 10;
+

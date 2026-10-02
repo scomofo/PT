@@ -1,10 +1,7 @@
+import { useRef, useState, type KeyboardEvent } from "react";
+import { neighbour } from "@/lib/chemistry-learning";
 import { ElementCell } from "@/components/element-cell";
-import {
-  ELEMENTS,
-  gridPosition,
-  type Category,
-  type ElementData,
-} from "@/lib/elements";
+import { ELEMENTS, gridPosition, type Category, type ElementData } from "@/lib/elements";
 import { cn } from "@/lib/utils";
 
 const GROUPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
@@ -20,18 +17,33 @@ type PeriodicTableProps = {
   onFilterSeries: (category: Category) => void;
 };
 
-export function PeriodicTable({
-  selectedZ,
-  dimmed,
-  onSelect,
-  onFilterSeries,
-}: PeriodicTableProps) {
+export function PeriodicTable({ selectedZ, dimmed, onSelect, onFilterSeries }: PeriodicTableProps) {
+  const [focusedZ, setFocusedZ] = useState(1);
+  const tableRef = useRef<HTMLDivElement>(null);
+  function handleKey(event: KeyboardEvent<HTMLDivElement>) {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-z]");
+    if (
+      !button ||
+      !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)
+    )
+      return;
+    event.preventDefault();
+    const next = neighbour(Number(button.dataset.z), event.key);
+    setFocusedZ(next);
+    tableRef.current?.querySelector<HTMLButtonElement>(`button[data-z="${next}"]`)?.focus();
+  }
   return (
-    <div className="periodic-grid" role="grid" aria-label="Periodic table of the elements">
+    <div
+      ref={tableRef}
+      onKeyDown={handleKey}
+      className="periodic-grid"
+      role="group"
+      aria-label="Periodic table of the elements"
+    >
       {GROUPS.map((g) => (
         <div
           key={`g-${g}`}
-          role="columnheader"
+          aria-label={`Group ${g}`}
           className="flex items-end justify-center pb-0.5 text-2xs tabular-nums text-subtle"
           style={{ gridColumn: g + 1, gridRow: 1 }}
         >
@@ -79,13 +91,33 @@ export function PeriodicTable({
         onClick={() => onFilterSeries("actinide")}
       />
 
+      <div className="map-key" aria-hidden="true">
+        <div className="key-tile">
+          <span>
+            6 <small>atomic number</small>
+          </span>
+          <strong>C</strong>
+          <span>Carbon</span>
+        </div>
+        <div>
+          <p className="eyebrow">A MAP OF MATTER</p>
+          <p>
+            Every tile is an element.
+            <br />
+            Every column tells a story.
+          </p>
+          <span>Colour identifies the family.</span>
+        </div>
+      </div>
       {ELEMENTS.map((el) => {
         const { col, row } = gridPosition(el);
         const place = gridPlacement(col, row);
         return (
-          <div key={el.z} role="gridcell" style={place}>
+          <div key={el.z} style={place}>
             <ElementCell
               element={el}
+              tabIndex={focusedZ === el.z ? 0 : -1}
+              onFocus={() => setFocusedZ(el.z)}
               selected={selectedZ === el.z}
               dimmed={dimmed(el)}
               onSelect={onSelect}
